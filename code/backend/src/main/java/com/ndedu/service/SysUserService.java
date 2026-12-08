@@ -11,8 +11,10 @@ import com.ndedu.utils.JwtUtils;
 import lombok.val;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
+import java.util.Comparator;
+import java.util.stream.Collectors;
 import java.util.List;
+
 
 // 处理业务逻辑
 @Service
@@ -59,8 +61,8 @@ public class SysUserService {
         return menus.stream()
                 .filter(m-> parendId.equals(m.getParentId()))
                 .peek(m->m.setChildren(buildMenuTree(menus,m.getId())))
-                .sorted(Comparator.camparingInt(m->m.getSort() == null ? 0 :m.getSort()))
-                .collect(Collectors.toList);
+                .sorted(Comparator.comparingInt(m->m.getSort() == null ? 0 :m.getSort()))
+                .collect(Collectors.toList());
 
 
     }
