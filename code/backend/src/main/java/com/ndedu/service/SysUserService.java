@@ -58,11 +58,11 @@ public class SysUserService {
     }
 
     public List<SysMenu> buildMenuTree (List<SysMenu> menus ,Long parendId) {
-        return menus.stream()
-                .filter(m-> parendId.equals(m.getParentId()))
-                .peek(m->m.setChildren(buildMenuTree(menus,m.getId())))
-                .sorted(Comparator.comparingInt(m->m.getSort() == null ? 0 :m.getSort()))
-                .collect(Collectors.toList());
+        return menus.stream()//将List转为流方便链式操作
+                .filter(m-> parendId.equals(m.getParentId()))//过滤将所有的顶级菜单挑出来
+                .peek(m->m.setChildren(buildMenuTree(menus,m.getId())))//递归调用，将当前菜单IDm.getId()作为新的parendId传进去即第二级菜单，直到找不到子节点为止
+                .sorted(Comparator.comparingInt(m->m.getSort() == null ? 0 :m.getSort()))//为了容错做了空指针保护
+                .collect(Collectors.toList());//将流重新收集为一个List返回
 
 
     }
